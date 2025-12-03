@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Jane Doe",
+      "email": "jane.doe@example.com"
+    },
+    {
+      "id": "2",
+      "name": "John Smith",
+      "email": "john.smith@example.com"
+    },
+    {
+      "id": "3",
+      "name": "Alex Johnson",
+      "email": "alex.j@example.com"
+    },
+    {
+      "id": "dbc2",
+      "name": "fdfd",
+      "email": "fdfdfd@gmail.com"
+    },
+    {
+      "id": "9fe3",
+      "name": "Ma-aruf",
+      "email": "Burad@gmail.com"
+    }
+  ],
+  "products": []
+}
