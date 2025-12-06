@@ -1,9 +1,9 @@
 // Component responsible for displaying the list and handling user interaction (refresh).
 import React from 'react';
 // Import the hook from the Infrastructure layer
-import { useGetUsersQuery } from '../../infrastructure/user/user.api';
+import { useGetUsersQuery } from '../../../infrastructure/user/user.api';
 // Import the User type from the Domain layer
-import type { User } from '../../domain/user/user.model';
+import type { User } from '../../../domain/user/user.model';
 
 const UserList: React.FC = () => {
   const { 
@@ -34,7 +34,6 @@ const UserList: React.FC = () => {
           {isFetching ? 'Refreshing...' : 'Refresh Data'}
         </button>
       </div>
-      
       {users && users.length > 0 ? (
         <div className="space-y-3">
           {users.map((user: User) => (

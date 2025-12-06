@@ -1,14 +1,20 @@
 // Component responsible for handling user input to create a new user.
 import React, { useState } from 'react';
-
 // Import the mutation hook from the Infrastructure layer
-import { useAddUserMutation } from '../../infrastructure/user/user.api';
+import { useAddUserMutation } from '../../../infrastructure/user/user.api';
+import useLoading from '../../hooks/useLoading';
 
-const AddUserForm: React.FC = () => {
+type NewUserProp = {
+  onClose: () => void
+}
+
+const AddUserForm = ( { onClose } : NewUserProp) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   
-  const [addUser, { isLoading, isSuccess, isError, reset }] = useAddUserMutation();
+  const {showLoader, hideLoader }  = useLoading();
+
+  const [addUser, { isLoading, isSuccess, isError }] = useAddUserMutation();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,18 +22,20 @@ const AddUserForm: React.FC = () => {
 
     // The type NewUser is inferred/checked here based on the hook definition
     const newUser = { name, email };
+    showLoader();
 
     // The mutation invalidates the 'Users' tag upon success, automatically refetching the list!
     addUser(newUser)
-      .unwrap()
       .then(() => {
         setName('');
         setEmail('');
-        // We can optionally reset the success/error state after a few seconds
-        setTimeout(reset, 3000); 
+        onClose(); // Close the modal upon successful addition
       })
       .catch((err) => {
         console.error('Failed to add user:', err);
+      })
+      .finally(() => {
+        hideLoader();
       });
   };
 
